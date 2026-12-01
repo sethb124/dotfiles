@@ -28,9 +28,9 @@ hl.bind(mainMod .. ' + PRINT', function()
     )
   )
 end)
-hl.bind(mainMod .. ' + L', hl.dsp.exec_cmd 'hyprlock')
+hl.bind(mainMod .. ' + SHIFT + L', hl.dsp.exec_cmd 'hyprlock')
 hl.bind(
-  mainMod .. ' + SHIFT + L',
+  mainMod .. ' + SHIFT + I',
   hl.dsp.exec_cmd(scripts .. '/toggle_hypridle.sh')
 )
 hl.bind(
@@ -97,6 +97,12 @@ for i = 1, 10 do
   local key = i % 10 -- 10 maps to key 0
   hl.bind(mainMod .. ' + ' .. key, hl.dsp.focus { workspace = i })
   hl.bind(mainMod .. ' + SHIFT + ' .. key, hl.dsp.window.move { workspace = i })
+  hl.bind(mainMod .. ' + CTRL + ' .. key, function()
+    hl.dispatch(hl.dsp.workspace.change_id {
+      workspace = hl.get_active_workspace().id,
+      id = i,
+    })
+  end)
 end
 
 -- Scroll through existing workspaces with mainMod + scroll

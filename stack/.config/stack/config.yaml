@@ -27,3 +27,5 @@ system-ghc: true
 
 # Allow to use, say, Stackage snapshot for GHC 8.8.2 with system GHC 8.8.3.
 compiler-check: newer-minor
+
+notify-if-nix-on-path: false

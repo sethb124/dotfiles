@@ -16,9 +16,10 @@ return {
     -- - sr)'  - [S]urround [R]eplace [)] [']
     require('mini.surround').setup {
       mappings = {
-        add = 'ys',
+        add = 's',
         delete = 'ds',
       },
+      silent = true,
     }
   end,
 }

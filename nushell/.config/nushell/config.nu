@@ -18,6 +18,7 @@ $env.config.completions.algorithm = 'substring'
 $env.config.history.file_format = 'sqlite'
 $env.config.history.isolation = true
 $env.EDITOR = 'nvim'
+$env.MANPAGER = "nvim +Man!"
 
 # aliases
 alias v = nvim
@@ -55,6 +56,6 @@ $env.config.keybindings ++= [{
 # etc.
 mkdir ($nu.data-dir | path join 'vendor/autoload')
 starship init nu | save -f ($nu.data-dir | path join 'vendor/autoload/starship.nu')
-path add '~/.ghcup/bin' '~/.cabal/bin' (go env GOBIN)
+path add '~/.ghcup/bin' '~/.cabal/bin' '~/.nix-profile/bin' (go env GOBIN)
 source ~/.zoxide.nu
 source ./git-completions.nu

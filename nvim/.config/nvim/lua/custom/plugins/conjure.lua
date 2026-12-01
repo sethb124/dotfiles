@@ -13,6 +13,7 @@ return {
   },
   {
     'PaterJason/cmp-conjure',
+    ft = { 'racket' },
     config = function()
       local cmp = require 'cmp'
       local config = cmp.get_config()

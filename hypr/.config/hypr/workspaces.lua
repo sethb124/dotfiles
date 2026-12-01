@@ -29,8 +29,10 @@ local special = {
     toggle = mainMod .. '+ D',
   },
   spotify = {
-    exec = 'spotify --ozone-platform=wayland',
-    class = 'Spotify',
+    -- exec = 'spotify --ozone-platform=wayland',
+    -- class = 'Spotify',
+    exec = 'spotifast',
+    class = 'spotifast',
     toggle = mainMod .. '+ S',
   },
   runelite = {

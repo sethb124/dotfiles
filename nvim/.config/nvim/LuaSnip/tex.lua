@@ -188,6 +188,7 @@ return vim.list_extend(snippets, {
   a('si', t '\\sim', { condition = math }),
   a('nf', t '\\infty', { condition = math }),
   a('\\\\\\', t '\\setminus', { condition = math }),
+  a('||', t '\\mid', { condition = math }),
   a('1n', t '\\{1, \\ldots, n\\}', { condition = math }),
   a('sm', t '\\sum', { condition = math }),
   a('\\sum_', fmta('\\sum_{<>}^<>', { i(1), i(2) }), { condition = math }),
@@ -293,6 +294,8 @@ return vim.list_extend(snippets, {
   a('`', fmta("`<>'", i(1)), { condition = -math }),
 
   a('xc', t '\\mathbf{C}', { condition = math }),
+  a('xs', t '\\mathbf{\\Sigma}', { condition = math }),
+  a('xp', t '\\mathbf{\\Pi}', { condition = math }),
 
   -- blackboard bold
   a('bb', fmta('\\mathbb{<>}', d(1, get_visual)), { condition = math }),

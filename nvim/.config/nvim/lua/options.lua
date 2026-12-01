@@ -66,6 +66,8 @@ vim.opt.expandtab = true
 
 vim.g.c_syntax_for_h = 1
 
+vim.opt.shell = 'nu'
+
 vim.filetype.add {
   extension = {
     thy = 'isabelle',
@@ -77,8 +79,12 @@ vim.filetype.add {
   end,
 }
 
--- vim.diagnostic.config { virtual_lines = true }
+vim.filetype.add {
+  extension = {
+    k = 'k',
+  },
+}
 
--- vim.g.terminal_emulator = 'xterm-kitty'
+-- vim.diagnostic.config { virtual_lines = true }
 
 -- vim: ts=2 sts=2 sw=2 et
