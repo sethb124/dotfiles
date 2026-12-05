@@ -17,6 +17,7 @@ $env.config.color_config = { shape_external: lr, shape_external_resolved: ub, sh
 $env.config.completions.algorithm = 'substring'
 $env.config.history.file_format = 'sqlite'
 $env.config.history.isolation = true
+$env.config.shell_integration.osc133 = false
 $env.EDITOR = 'nvim'
 $env.MANPAGER = "nvim +Man!"
 
@@ -45,17 +46,11 @@ $env.config.keybindings ++= [{
   event: { edit: killline }
 }]
 
-# $env.PROMPT_MULTILINE_INDICATOR = {
-#   let p = do $env.PROMPT_COMMAND
-#   | ansi strip
-#   | str replace -ar . ' '
-#   | str replace ' ' (starship prompt --continuation)
-#   commandline set-prompt -m $p
-# }
-
 # etc.
 mkdir ($nu.data-dir | path join 'vendor/autoload')
 starship init nu | save -f ($nu.data-dir | path join 'vendor/autoload/starship.nu')
 path add '~/.ghcup/bin' '~/.cabal/bin' '~/.nix-profile/bin' (go env GOBIN)
 source ~/.zoxide.nu
 source ./git-completions.nu
+def "nu-complete zellij sessions" [] { ^zellij list-sessions --short | lines }
+extern "zellij attach" [ session?: string@"nu-complete zellij sessions" ]

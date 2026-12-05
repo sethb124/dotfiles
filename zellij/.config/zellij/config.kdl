@@ -1,0 +1,42 @@
+// options
+show_startup_tips false
+default_shell "nu"
+pane_frames false
+bars_hidden_on_start "all"
+mode_hints_when_bars_hidden true
+on_quit "quit"
+
+// binds
+keybinds preset="unlock-first" unlock="Ctrl space" {
+    shared {
+        bind "Alt f" { LaunchOrFocusPlugin "forgot" { floating true; }; }
+    }
+}
+
+// themes
+themes {
+    mytheme {
+        frame_selected {
+            base 55 244 153
+            background 0 0 0
+            emphasis_0 55 244 153
+            emphasis_1 55 244 153
+            emphasis_2 55 244 153
+            emphasis_3 55 244 153
+        }
+        frame_unselected {
+            base 249 81 93
+            background 0 0 0
+            emphasis_0 249 81 93
+            emphasis_1 249 81 93
+            emphasis_2 249 81 93
+            emphasis_3 249 81 93
+        }
+    }
+}
+theme "mytheme"
+
+// plugins
+plugins {
+    forgot location="https://github.com/karimould/zellij-forgot/releases/download/0.4.2/zellij_forgot.wasm"
+}
